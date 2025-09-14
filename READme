@@ -1,0 +1,61 @@
+﻿🤖 Bot Telegram pentru YouTube Comments Automation 📋 Setup în Replit
+
+Creează un nou Repl
+Alege "Python" ca limbaj Numește-l "youtube-comments-bot"
+
+Adaugă fișierele în Repl Creează următoarele fișiere în Replit și copiază conținutul corespunzător: 📁 Replit Project Root ├── main.py # Bot-ul principal Telegram ├── youtube_extractor.py # Extractor videouri Python ├── comment_processor.php # Processor comentarii PHP ├── requirements.txt # Dependențe Python ├── .replit # Config Replit └── SETUP.md # Acest fișier
+Configurează Secrets în Replit Du-te la Secrets (🔒) din panoul lateral și adaugă: bash# Token bot Telegram (de la @BotFather) BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN"
+API Key YouTube (optional, există unul default)
+YOUTUBE_API_KEY = "YOUR_YOUTUBE_API_KEY" 4. Cum să obții Token-ul Telegram
+
+Deschide Telegram și caută @BotFather Trimite /newbot Urmează instrucțiunile pentru a crea bot-ul Copiază token-ul primit și pune-l în Secrets
+
+Actualizează lista de canale În youtube_extractor.py, linia 15, adaugă toate cele 600+ ID-uri de canale: pythonCHANNELS = [ 'UCXEQ3MCLUTyUv_Hk_XLyC6g', 'UCGetiqFX7l-8unkK1LyrG3A',
+... adaugă aici toate canalele tale
+] 6. Actualizează comentariile În comment_processor.php, în funcția loadComments(), adaugă toate comentariile tale (poți avea 100+): php$this->comments = [ "Great video! Thanks for sharing this content.", "Amazing work, keep it up!", // ... adaugă aici toate comentariile tale ]; 7. Pornește bot-ul
+
+Click pe butonul Run din Replit Bot-ul va porni și va afișa "🤖 Bot pornit!"
+
+🔄 Cum funcționează Flow-ul complet:
+
+Utilizatorul trimite comanda "🚀 Pornește procesarea" Bot-ul cere numărul de ore (1-24) Python extrage videouri din ultimele X ore și filtrează doar normale PHP ia videurile normale și comandă comentarii prin API Bot-ul generează raport cu linkurile procesate
+
+Comenzi bot:
+
+🚀 Pornește procesarea - Începe procesul complet 📊 Status - Vezi statusul fișierelor 📋 Raport ultimul - Descarcă ultimul raport
+
+📁 Fișiere generate în timpul rulării: 📁 Generated Files ├── normal_videos.json # Videouri normale găsite ├── all_categorized_videos.json # Toate categoriile ├── extraction_stats.json # Statistici extragere ├── processed_results.json # Rezultate procesare PHP ├── last_report.txt # Ultimul raport generat └── raport_YYYY-MM-DD_HH-MM-SS.txt # Rapoarte cu timestamp ⚙️ Configurații importante API Keys:
+
+YouTube API: Există unul default, dar poți adăuga al tău în Secrets SMM API: Este deja setat în comment_processor.php
+
+Limite:
+
+Ore: 1-24 ore pentru extragere Canale: Suportă 600+ canale Comentarii: Ciclează prin lista ta de comentarii Pauze: 3 secunde între comenzi pentru a evita spam-ul
+
+Securitate:
+
+Token-ul bot este în Secrets (nu în cod) API keys sunt configurabile prin variabile de mediu
+
+🐛 Troubleshooting Bot nu pornește:
+
+Verifică dacă BOT_TOKEN este setat corect în Secrets Asigură-te că bot-ul este activat la @BotFather
+
+Erori YouTube API:
+
+Verifică quota API YouTube API key-ul default are limite, folosește al tău pentru volume mari
+
+Erori PHP:
+
+Verifică dacă Replit suportă PHP (ar trebui să suporte) Verifică conexiunea la API-ul SMM
+
+Videouri nu sunt găsite:
+
+Verifică ID-urile canalelor (trebuie să înceapă cu UC...) Verifică dacă canalele au videouri în perioada specificată
+
+📞 Suport Dacă întâmpini probleme:
+
+Verifică logurile din consola Replit Testează fiecare component separat Verifică configurațiile din Secrets
+
+🔧 Customizări Adaugă mai multe comentarii: Editează comment_processor.php și extinde array-ul $this->comments Adaugă mai multe canale: Editează youtube_extractor.py și extinde array-ul CHANNELS Modifică criteriile de filtrare: Editează funcția categorize_videos() din youtube_extractor.py
+
+🚀 Gata să rulezi! Apasă Run în Replit și începe să folosești bot-ul!
